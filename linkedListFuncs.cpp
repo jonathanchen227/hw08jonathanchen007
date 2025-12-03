@@ -12,7 +12,12 @@ using namespace std;
 //return sum of all values in linked list using a recursive approach
 //if head is null return 0
 int recursiveSum(Node* head) {
-  return -42;
+  if ( head == NULL ) {
+     return 0;
+  }
+  else {
+     return head->data + recursiveSum(head->next);
+  }
 }
 
 
@@ -20,8 +25,22 @@ int recursiveSum(Node* head) {
 //return the largest value in the linked list using a recursive approach
 //you may assume the list has at least one element
 int recursiveLargestValue(Node* head) {
-
-  return -42;
+    if ( head->next == NULL ) { 
+        return head->data;
+    }
+    else if ( head->data <= head->next->data ) {
+        Node* temp = head;
+        head  = head -> next;
+        delete temp;
+        return recursiveLargestValue(head);
+    }
+    else {
+        Node* temp = head->next;
+        head->next = head->next->next;
+        delete temp;
+        return recursiveLargestValue(head);
+    }
+    
 }
 
 
@@ -29,18 +48,27 @@ int recursiveLargestValue(Node* head) {
  *Assume head is the first node
  *If k is larger than the size of the linked list, return NULL
  *
- * Example: n1 -> n2 -> n3 -> n4 -> n5, k = 3
- * Return &n3
  */
 Node* recursiveFindKthNode(Node *head, int k){
-    return NULL;
-    //STUB: edit with the correct output, according to the lab instructions, using recursion
+
+    if ( k == 1 ) {
+       return head;
+    }
+    else if ( head -> next == NULL ) {
+       return NULL;
+    }
+    else {
+       Node* temp = head;
+       head = head->next;
+       return recursiveFindKthNode(head,k-1);
+    }
 }
+    //STUB: edit with the correct output, according to the lab instructions, using recursio
 
 
 /*Given the head of a linked list, delete the kth node from the linked list
  *k will always be less than the length of the linked list
-* 
+ 
 * Return the head of the new linked list
 *
 * Example: n1 -> n2 -> n3 -> n4, k = 2
@@ -48,7 +76,14 @@ Node* recursiveFindKthNode(Node *head, int k){
 * New list should look like this: n1 -> n3 -> n4
 */
 Node* recursiveDeleteKthNode(Node *head, int k) {
-    return NULL;
+    if ( k == 1 ) {
+      Node* temp = head;
+      head = head -> next;
+      delete temp;
+      return head;
+    }
+      head->next = recursiveDeleteKthNode(head->next,k-1);
+      return head;
     //STUB: edit with the correct output, according to the lab instructions, using recursion
 }
 

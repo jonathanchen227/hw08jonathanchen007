@@ -1,6 +1,6 @@
 #include "strFuncs.h"
 #include <cctype>
-
+#include <string>
 using namespace std;
 
 
@@ -11,6 +11,13 @@ using namespace std;
  *
  *You should provide a recursive solution*/
 bool isPalindrome(const string s1){
-    //STUB: Replace the following with the correct code.
-    return true;
+    if ( tolower(s1[0]) != tolower(s1[s1.size()-1]) ) {
+        return false;
+    }
+    else if ( s1.size() <= 1 ) {
+        return true;
+    }
+    else 
+        return isPalindrome(s1.substr(1,s1.size() -2));
+
 }
