@@ -50,7 +50,9 @@ int recursiveLargestValue(Node* head) {
  *
  */
 Node* recursiveFindKthNode(Node *head, int k){
-
+    if(head == NULL ) {
+       return NULL;
+    }
     if ( k == 1 ) {
        return head;
     }
@@ -58,7 +60,6 @@ Node* recursiveFindKthNode(Node *head, int k){
        return NULL;
     }
     else {
-       Node* temp = head;
        head = head->next;
        return recursiveFindKthNode(head,k-1);
     }
