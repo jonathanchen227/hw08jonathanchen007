@@ -60,8 +60,7 @@ Node* recursiveFindKthNode(Node *head, int k){
        return NULL;
     }
     else {
-       head = head->next;
-       return recursiveFindKthNode(head,k-1);
+       return recursiveFindKthNode(head->next,k-1);
     }
 }
     //STUB: edit with the correct output, according to the lab instructions, using recursio
@@ -98,7 +97,15 @@ Node* recursiveDeleteKthNode(Node *head, int k) {
 * Delete n1, n2 and return &n3
 */
 Node* recursiveRemoveKFromFront(Node *head, int k) {
-    return NULL;
+    if ( k == 0 ) {
+         return head;
+    }
+    else {
+       Node* temp = head;
+       head = head -> next;
+       delete temp;
+       return recursiveRemoveKFromFront(head,k-1);
+   }
     //STUB: edit with the correct output, according to the lab instructions, using recursion
 }
 
@@ -111,7 +118,29 @@ Node* recursiveRemoveKFromFront(Node *head, int k) {
  * Return &head of the linked list 5 -> 7 -> 9 -> 12
  */
 Node* recursiveElementwiseSum(Node *head1, Node *head2) {
-    return NULL;
+    if ( head1 == NULL && head2 == NULL ) {
+         return NULL;
+    }
+    else if ( head1== NULL) {
+         Node* p = new Node;
+         p-> data = head2 ->data;
+         p->next = recursiveElementwiseSum(head1,head2->next);
+return p;   
+ }
+    else if( head2== NULL) {
+         Node* p = new Node;
+         p->data = head1 ->data;
+         p->next = recursiveElementwiseSum(head1->next, head2);
+return p;    
+}
+    else {
+         Node* p = new Node;
+         p->data = head1->data + head2->data;
+          p->next = recursiveElementwiseSum(head1->next, head2->next);
+   return p;
+}
+
+         
     //STUB: edit with the correct output, according to the lab instructions, using recursion
 }
 
